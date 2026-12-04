@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
@@ -15,9 +16,15 @@ import SingleProduct from './pages/SingleProduct';
 import EditProduct from './pages/EditProduct';
 import PageNotFound from './pages/PageNotFound';
 
+// USER PASSWORD ROUTES
 import ForgotPassword from './pages/ForgotPassword';
 import NewPassword from './pages/NewPassword';
-// User routes
+
+// ADMIN PASSWORD ROUTES
+import AdminForgotPassword from './pages/AdminForgotPassword';
+import AdminNewPassword from './pages/AdminNewPassword';
+
+// USER ROUTES
 import UserDashboard from './pages/User/UserDashboard';
 import UserProtectedRoute from './pages/User/UserProtectedRoute';
 import Cart from './pages/User/Cart';
@@ -60,15 +67,28 @@ function App() {
           element={<VerifyOtp />}
         />
 
-        {/* FORGOT PASSWORD */}
+        {/* USER FORGOT PASSWORD */}
         <Route
           path="/forgot-password"
           element={<ForgotPassword />}
         />
-        {/* NEW PASSWORD */}
+
+        {/* USER NEW PASSWORD */}
         <Route
           path="/new-password"
           element={<NewPassword />}
+        />
+
+        {/* ADMIN FORGOT PASSWORD */}
+        <Route
+          path="/admin-forgot-password"
+          element={<AdminForgotPassword />}
+        />
+
+        {/* ADMIN NEW PASSWORD */}
+        <Route
+          path="/admin-new-password"
+          element={<AdminNewPassword />}
         />
 
         {/* ADMIN DASHBOARD */}

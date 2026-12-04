@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link, useLocation } from "react-router-dom";
@@ -393,7 +394,11 @@ function Login() {
             <div className="text-end mb-4">
 
               <Link
-                to="/forgot-password"
+                to={
+                  role === "admin"
+                    ? "/admin-forgot-password"
+                    : "/forgot-password"
+                }
                 className="forgot-link"
               >
                 Forgot Password?
