@@ -1,6 +1,7 @@
 from flask import Flask,request,url_for,jsonify,session,make_response
 from flask_cors import CORS
 from flask_session import Session
+from werkzeug.middleware.proxy_fix import ProxyFix
 from cmail import send_mail
 from otp import genotp
 from datetime import datetime,timedelta
@@ -20,12 +21,14 @@ os.makedirs(static_path,exist_ok=True)
 allowed_extensions={'jpg','jpeg','png','webp','gif'}
 mydb=connection.MySQLConnection(user='root',host='localhost',db='ecommerce',password='admin@123')
 app=Flask(__name__)
+app.wsgi_app=ProxyFix(app.wsgi_app,x_for=1,x_proto=1,x_host=1,x_prefix=1)
 CORS(app,supports_credentials=True,origins=['http://localhost:5173'])
+app.config['PREFFERED_URL_SCHEME']='https' 
 app.config['SESSION_TYPE'] = 'filesystem'
 app.config["PERMANENT_SESSION_LIFETIME"]=timedelta(days=1)
 app.config['SESSION_COOKIE_HTTPONLY'] = True
-app.config['SESSION_COOKIE_SAMESITE'] = "Lax"
-app.config['SESSION_COOKIE_SECURE'] = False
+app.config['SESSION_COOKIE_SAMESITE'] = "None"
+app.config['SESSION_COOKIE_SECURE'] = True
 app.config['UPLOAD_FLODER']=static_path
 Session(app)
 bcrypt=Bcrypt(app)
@@ -1312,7 +1315,6 @@ def forgotpassword():
     except Exception as e:
         print('Forgot password error',str(e))
         return jsonify({"status":"failed","message":"error in forgotpassword"}),500
-
 @app.route('/newpassword/<token>', methods=['GET', 'POST'])
 def newpassword(token):
 
