@@ -19,7 +19,7 @@ print(BASE_DIR)
 static_path=os.path.join(BASE_DIR,'static','uploads')
 os.makedirs(static_path,exist_ok=True)
 allowed_extensions={'jpg','jpeg','png','webp','gif'}
-mydb=connection.MySQLConnection(user='root',host='localhost',db='ecommerce',password='admin@123')
+mydb=connection.MySQLConnection(user='flaskuser',host='localhost',db='flaskdb',password='admin@123')
 app=Flask(__name__)
 app.wsgi_app=ProxyFix(app.wsgi_app,x_for=1,x_proto=1,x_host=1,x_prefix=1)
 CORS(app,supports_credentials=True,origins=['http://localhost:5173'])
